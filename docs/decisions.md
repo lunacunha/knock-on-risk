@@ -1,28 +1,46 @@
 # Decisions
 
-Each entry records a decision, the alternatives considered and the reason.
+This log records decisions that affect the project's method, results or scope. Each entry has the decision, the alternatives considered and the reason.
 
-## D001 · Repository visibility
-- **Decision:** Public from the start.
-- **Alternatives:** Private until the end of Phase 0, then public.
-- **Reason:** The commit history shows the real process over time. Raw interview notes are never stored in the repository, only anonymised versions.
-
-## D002 · Folder structure
-- **Decision:** Create each folder only when a phase needs it.
-- **Alternatives:** Create the full structure from the plan at the start.
-- **Reason:** Git does not track empty folders, and the repository should reflect the actual state of the project.
-
-## D003 · License
-- **Decision:** Postponed to Phase 6.
-- **Alternatives:** MIT now; no license.
-- **Reason:** Not needed while the project is in early stages. Default copyright applies until a license is added.
-
-## D004 · Main language
-- **Decision:** Python and SQL for now. Revisit a TypeScript frontend in Phase 6 or 7.
+## D001 · Main language
+- **Decision:** Python and SQL. Revisit a TypeScript frontend in Phase 6 or 7.
 - **Alternatives:** TypeScript frontend from Phase 6; no TypeScript at all.
 - **Reason:** All planned libraries are Python. A single language keeps the scope small until the core product works. A custom frontend adds little for the target roles (AI, risk, BA), so it is only worth it if time allows.
 
-## D005 · Naming
-- **Decision:** Product name "Knock-on", repository name `knock-on-risk`.
-- **Alternatives:** Same name for both (`knock-on`).
-- **Reason:** The repository name shows the topic in the GitHub repository list. The README title uses the product name.
+## D002 · Phase 0 approach
+- **Decision:** Base discovery on my own experience as the first user. No interviews.
+- **Alternatives:** Personal experience plus 3 short interviews; full plan (5–8 interviews).
+- **Reason:** I'm building the tool for my own use first.
+- **Consequences:** The README describes the problem in first person, not as a general claim about other investors. Requirements reflect one user's needs.
+
+## D003 · Event scope
+- **Decision:** The MVP analyses geopolitical events and macro market news (for example conflicts, interest rate changes, oil shocks). Company-specific events move to Phase 7.
+- **Alternatives:** Include company-specific events in the MVP; exclude them permanently.
+- **Reason:** Macro events affect many assets through common factors that can be tested against historical data. Company-specific events can't be explained by factor models and need a different method (event studies). In Phase 7 they could be shown as current events with a clear disclaimer that their impact can't be predicted.
+
+## D004 · Data sent to the LLM
+- **Decision:** Only the event description, tickers and portfolio weights (%). Never personal data and never amounts in euros.
+- **Alternatives:** Event description only; full portfolio including amounts.
+- **Reason:** Weights let the LLM tailor the chain to the portfolio. Amounts add nothing because all numbers are computed by code.
+
+## D005 · Out of scope for the MVP
+- **Decision:** No price predictions or "good investment" assessments (permanently). No real-time data. No general investment glossary (Phase 7 candidate).
+- **Alternatives:** Directional price predictions; real-time prices; a full glossary in the MVP.
+- **Reason:** Predictions conflict with NFR1, may approach regulated investment advice under MiFID II, and short-term price direction is very hard to predict reliably. Risk models use daily returns, so real-time data would barely change results. A general glossary is not tied to risk and grows without limit.
+- **Note:** A Phase 7 experiment may test whether a price direction classifier beats a simple baseline. Its results are documented in the repository and never shown in the app.
+
+## D006 · Backlog tool
+- **Decision:** GitHub Projects (Kanban board with issues), from Phase 0. Phases are tracked with milestones, MoSCoW priority with labels (`must`, `should`, `could`).
+- **Alternatives:** Jira; Azure DevOps; no backlog tool.
+- **Reason:** Everything stays in one place (code, docs, backlog and history), issues can be closed from commits, and the backlog is publicly visible in the repository. Jira would add a CV keyword but is unnatural for a solo project, and I haven't decided yet whether to target BA roles.
+
+## D007 · API with OpenAPI documentation
+- **Decision:** A small FastAPI service exposing the risk engine, as a Could in Phase 6.
+- **Alternatives:** Should in Phase 6; Phase 7 extension.
+- **Reason:** FastAPI generates the OpenAPI specification and the Swagger page automatically, so the extra work is small once the risk engine exists. The same API would also serve a TypeScript frontend if one is built (D001). As a Could, it doesn't put the core Phase 6 work at risk.
+
+## D008 · Success metrics
+- **Decision:** Three task-based metrics, checked once in Phase 6. M1 (I can explain in one sentence how much I could lose in a bad day), M2 (using a past fall such as March 2020, I can say whether it was within the range of earlier falls), M3 (for 2–3 macro events, I can say which of my assets are exposed and whether the data confirms it).
+- **Alternatives:** Adding a behaviour metric (checking Knock-on before each investment decision); a comprehension test with 1–2 other people.
+- **Reason:** The MVP is for my own use and the project focuses on data and AI. Product metrics only confirm the tool is useful to me. The main evidence of quality comes from the Phase 5 model metrics.
+- **Limitation:** The metrics are self-assessed, and by Phase 6 I will already know the concepts, so they say little about whether the explanations are clear to others.
