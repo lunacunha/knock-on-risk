@@ -44,3 +44,8 @@ This log records decisions that affect the project's method, results or scope. E
 - **Alternatives:** Adding a behaviour metric (checking Knock-on before each investment decision); a comprehension test with 1–2 other people.
 - **Reason:** The MVP is for my own use and the project focuses on data and AI. Product metrics only confirm the tool is useful to me. The main evidence of quality comes from the Phase 5 model metrics.
 - **Limitation:** The metrics are self-assessed, and by Phase 6 I will already know the concepts, so they say little about whether the explanations are clear to others.
+
+## D009 · LLM and running costs
+- **Decision:** Start with a local open-source LLM running on my Mac. The code works with any LLM, so a paid API can be added later if needed (decided in Phase 4).
+- **Alternatives:** A paid API with a spending limit; a local model only, with no option to switch.
+- **Reason:** I don't want running costs. A local model costs nothing and keeps all data on my computer. Keeping the code LLM-agnostic avoids being locked in if the local model's quality isn't good enough.

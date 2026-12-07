@@ -76,7 +76,7 @@ As an investor new to risk, I want everything explained simply, so that I never 
 - **NFR3 · Uncertainty is always shown.** Every risk or scenario result includes an uncertainty range.
 - **NFR4 · Privacy.** Only the event description, tickers and portfolio weights are sent to the LLM. Never personal data and never amounts (see D004).
 - **NFR5 · Response time.** Limit set in Phase 4, after measuring.
-- **NFR6 · Cost per request.** Limit set in Phase 4, after measuring.
+- **NFR6 · Cost.** No running costs (see D009).
 
 ## 4. Success metrics
 Checked once in Phase 6 (see D008).
@@ -89,7 +89,19 @@ Checked once in Phase 6 (see D008).
 
 **Limitation.** The metrics are self-assessed. By Phase 6 I will already know the concepts, so they say little about whether the explanations are clear to others. The main evidence of quality comes from the Phase 5 model metrics.
 
-## 5. Out of scope (Won't)
+## 5. Constraints
+- **MiFID II.** Knock-on only shows numbers and facts about the portfolio and never says what to do. Under MiFID II, investment advice means personal recommendations to a client, and objective information without value judgements is not a recommendation (ESMA, 2023). A disclaimer alone is not enough, so this is enforced by NFR1. As a personal project, Knock-on is probably not subject to MiFID II, but it is designed as if it were.
+- **GDPR.** Knock-on works with portfolio percentages and amounts that stay on my computer. It doesn't need personal data, and only the event description, tickers and weights are sent to the LLM (NFR4).
+- **Cost.** No running costs. The LLM runs locally (D009) and the data sources are free to access.
+- **AI Act.** The AI Act doesn't apply to personal, non-professional use (Article 2(10)). Generated explanations are still labelled as AI-generated.
+
+Sources
+- MiFID II, Article 4 definitions (ESMA Interactive Single Rulebook): https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-4-definitions
+- ESMA supervisory briefing on the definition of advice under MiFID II (2023): https://www.esma.europa.eu/press-news/esma-news/esma-updates-its-guidance-definition-advice-supervisory-briefing
+- GDPR, what is personal data (Irish Data Protection Commission): https://www.dataprotection.ie/en/faqs/general/what-personal-data
+- AI Act, Article 2 (European Commission AI Act Service Desk): https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2
+
+## 6. Out of scope (Won't)
 - Price predictions or "good investment" assessments (permanently, see D005).
 - Real-time data. Data is updated daily.
 - Connection to brokers.
