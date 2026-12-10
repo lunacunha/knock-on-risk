@@ -60,7 +60,13 @@ This log records decisions that affect the project's method, results or scope. E
 - **Alternatives:** My holdings only; my holdings plus 2–3 individual stocks per sector.
 - **Reason:** Scenarios like "oil rises, airlines fall" need assets in those sectors. Sector ETFs react to macro factors rather than company news, which fits the macro focus (D003), and keep the dataset small.
 
-## D012 · Price source for my ETFs
-- **Decision:** Use the Xetra listings in EUR (VUAA, VWCE) for price data.
-- **Alternatives:** Tradegate, where I bought them.
-- **Reason:** Same funds in the same currency (EUR), on a large exchange with a longer and more reliable price history. Price differences between the two listings are expected to be small, but this is a limitation to note in the data dictionary.
+## D012 · Price data for my holdings
+- **Decision:** Use only US-listed assets in USD. SPY represents my Vanguard S&P 500 ETF, VT represents my Vanguard FTSE All-World ETF. FLUT is used only from 2024-01-29, its NYSE listing date.
+- **Alternatives:** Xetra listings in EUR (VUAA, VWCE), which only have data from 2024 and 2019; filling missing history with proxies spliced into each series.
+- **Reason:** Keeps it simple. One ticker per asset, one currency, and long histories that cover the 2008, 2020 and 2022 crises. The FLUT history before the NYSE listing has implausible daily moves (up to about 80% in one day, found with code), so it is not reliable for risk measurement.
+- **Limitations:** SPY tracks the same index as my ETF, but VT tracks a similar, not identical, global index. Currency risk (EUR/USD) on my holdings is not included. Assets that didn't exist during a crisis show "no data" for that crisis.
+
+## D013 · Historical period stored
+- **Decision:** Store the full price history available for each asset (FLUT only from 2024-01-29, see D012). The analysis window is decided in Phase 2.
+- **Alternatives:** A common start date for all assets (for example July 2008, when VT starts).
+- **Reason:** Storing more data costs nothing and avoids downloading again later. The window used for risk measurement is a Phase 2 decision.
