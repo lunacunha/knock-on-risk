@@ -49,3 +49,18 @@ This log records decisions that affect the project's method, results or scope. E
 - **Decision:** Start with a local open-source LLM running on my Mac. The code works with any LLM, so a paid API can be added later if needed (decided in Phase 4).
 - **Alternatives:** A paid API with a spending limit; a local model only, with no option to switch.
 - **Reason:** I don't want running costs. A local model costs nothing and keeps all data on my computer. Keeping the code LLM-agnostic avoids being locked in if the local model's quality isn't good enough.
+
+## D010 · Database
+- **Decision:** SQLite. Move to PostgreSQL later only if there is a clear need.
+- **Alternatives:** PostgreSQL from the start.
+- **Reason:** A single file with no setup, supported by Python out of the box, which keeps the rebuild script simple. The SQL is almost the same in both, so switching later is a small step.
+
+## D011 · Asset universe
+- **Decision:** My current holdings (NVIDIA, Flutter, Vanguard S&P 500 Acc, Vanguard FTSE All-World Acc) plus one sector ETF per sector, including energy and airlines.
+- **Alternatives:** My holdings only; my holdings plus 2–3 individual stocks per sector.
+- **Reason:** Scenarios like "oil rises, airlines fall" need assets in those sectors. Sector ETFs react to macro factors rather than company news, which fits the macro focus (D003), and keep the dataset small.
+
+## D012 · Price source for my ETFs
+- **Decision:** Use the Xetra listings in EUR (VUAA, VWCE) for price data.
+- **Alternatives:** Tradegate, where I bought them.
+- **Reason:** Same funds in the same currency (EUR), on a large exchange with a longer and more reliable price history. Price differences between the two listings are expected to be small, but this is a limitation to note in the data dictionary.
